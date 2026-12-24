@@ -10,14 +10,30 @@ Caught a bug that only shows up with live data? Record it once, export the JSON,
 
 ## Install
 
+Needs Chrome 111 or later.
+
+### Option 1: Download the zip
+
+1. Download `socket-tape-v0.1.0.zip` from the [latest release](https://github.com/bemreer/socket-tape/releases/latest) and unzip it.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and pick the unzipped `socket-tape` folder.
+
+Keep the folder where it is: Chrome loads the extension from there. To update, replace its contents with a newer release and click the reload icon on the extension's card.
+
+### Option 2: Build from source
+
 ```sh
+git clone https://github.com/bemreer/socket-tape.git
+cd socket-tape
 npm install
 npm run build
 ```
 
-Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and pick the `dist` folder. Needs Chrome 111 or later.
+Then follow steps 2 and 3 above, picking the `dist` folder instead.
 
 ## Try the demo
+
+The demo needs the source: follow option 2 first.
 
 ```sh
 npm run demo:ws    # fake price feed, port 8081
