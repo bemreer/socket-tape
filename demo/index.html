@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Socket Tape demo</title>
+<style>
+  body { max-width: 640px; margin: 48px auto; padding: 0 16px; font: 16px/1.5 system-ui, sans-serif; }
+  #price { font-size: 56px; font-variant-numeric: tabular-nums; }
+  polyline { fill: none; stroke: #14693f; stroke-width: 2; }
+  svg { width: 100%; border: 1px solid #d2d8d3; }
+</style>
+<p>Status: <b id="state">connecting</b></p>
+<div id="price">-</div>
+<svg viewBox="0 0 600 200" preserveAspectRatio="none"><polyline id="line"/></svg>
+<p>Messages: <span id="count">0</span></p>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const prices = [];
+  window.received = [];
+  const socket = new WebSocket("ws://localhost:8081/prices?token=" + Math.random().toString(36).slice(2));
+  socket.onopen = () => { $("state").textContent = "connected"; socket.send("subscribe"); };
+  socket.onclose = () => { $("state").textContent = "disconnected"; };
+  socket.onmessage = (e) => {
+    window.received.push(e.data);
+    $("count").textContent = window.received.length;
+    const message = JSON.parse(e.data);
+    if (message.type !== "price") return;
+    $("price").textContent = message.price.toFixed(2);
+    prices.push(message.price);
+    if (prices.length > 100) prices.shift();
+    const low = Math.min(...prices), span = Math.max(...prices) - low || 1;
+    $("line").setAttribute("points", prices.map((p, i) => `${i * 6},${190 - ((p - low) / span) * 180}`).join(" "));
+  };
+</script>

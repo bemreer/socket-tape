@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Socket Tape",
+  "version": "0.1.0",
+  "description": "Record a page's WebSocket traffic and play it back without the backend.",
+  "minimum_chrome_version": "111",
+  "permissions": ["activeTab", "scripting", "storage", "unlimitedStorage"],
+  "action": { "default_title": "Socket Tape", "default_popup": "popup.html" },
+  "content_scripts": [
+    { "matches": ["http://*/*", "https://*/*"], "js": ["bridge.js"], "run_at": "document_start" },
+    { "matches": ["http://*/*", "https://*/*"], "js": ["inject.js"], "run_at": "document_start", "world": "MAIN" }
+  ]
+}

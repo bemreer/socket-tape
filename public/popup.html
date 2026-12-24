@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Socket Tape</title>
+<style>
+  :root { color-scheme: light dark; --bg: light-dark(#f4f5f3, #1b1e1c); --ink: light-dark(#1d2420, #e8ece9);
+    --dim: light-dark(#5c675f, #9aa69e); --line: light-dark(#d2d8d3, #373e39); --accent: light-dark(#14693f, #6fce9c); }
+  * { box-sizing: border-box; }
+  body { width: 300px; margin: 0; padding: 16px; background: var(--bg); color: var(--ink); font: 13px/1.45 system-ui, sans-serif; }
+  body[data-mode="record"] { --accent: light-dark(#b3261e, #ff8a80); }
+  body[data-mode="replay"] { --accent: light-dark(#1f5aa8, #8bb8f5); }
+  h1 { margin: 0 0 2px; font-size: 24px; line-height: 1.2; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+  p { margin: 0; }
+  #detail { min-height: 38px; color: var(--dim); }
+  .row { display: flex; gap: 8px; margin-top: 12px; }
+  .row[hidden] { display: none; }
+  button { flex: 1; min-height: 32px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: inherit; font: inherit; cursor: pointer; white-space: nowrap; }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button:disabled { opacity: .45; cursor: default; }
+  .main button { min-height: 38px; font-weight: 600; }
+  button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  #error { color: light-dark(#b3261e, #ff8a80); }
+  #error:not(:empty) { margin-top: 12px; }
+</style>
+</head>
+<body data-mode="idle">
+  <h1 id="headline"></h1>
+  <p id="detail"></p>
+  <div class="row main">
+    <button id="record">Record</button>
+    <button id="replay">Replay</button>
+  </div>
+  <div class="row" id="controls" hidden>
+    <button id="pause">Pause</button>
+    <button data-speed="1">1x</button>
+    <button data-speed="5">5x</button>
+  </div>
+  <div class="row">
+    <button id="export">Export JSON</button>
+    <button id="import">Import JSON</button>
+    <input id="file" type="file" accept=".json,application/json" hidden>
+  </div>
+  <p id="error" role="alert"></p>
+  <script src="popup.js"></script>
+</body>
+</html>

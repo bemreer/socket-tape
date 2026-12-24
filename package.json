@@ -1,0 +1,27 @@
+{
+  "name": "socket-tape",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Record a page's WebSocket traffic and play it back without the backend.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run test/unit.spec.ts",
+    "test:e2e": "npm run build && vitest run test/e2e.spec.ts",
+    "demo:web": "node demo/web.mjs",
+    "demo:ws": "node demo/ws.mjs"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "@types/node": "^26.6.12",
+    "@types/ws": "^8.18.2",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2",
+    "ws": "^8.23.4"
+  }
+}
