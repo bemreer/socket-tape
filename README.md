@@ -2,6 +2,8 @@
 
 A Chrome extension that records a page's WebSocket traffic and plays it back without the backend.
 
+![The demo page is disconnected because its backend is down. Clicking Replay in the extension brings the recorded prices back, then playback is sped up to 5x and paused.](docs/demo.gif)
+
 Caught a bug that only shows up with live data? Record it once, export the JSON, and replay the same messages with the same timing until it is fixed. Your app needs no changes.
 
 - Replays messages in their original order and rhythm, with pause and 5x speed
